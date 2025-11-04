@@ -1,0 +1,680 @@
+/* ============================================================
+   PROYECTO: Tema Académico Profesional Azul Científico
+   Versión HTML Estática con Animaciones
+   ============================================================ */
+
+/* ------------------------------
+   VARIABLES CSS
+------------------------------ */
+:root {
+  /* Colores principales */
+  --color-dark-bg: #212121;
+  --color-light-bg: #ffffff;
+  --color-primary-text: #ffffff;
+  --color-secondary-text: #b0bec5;
+  --color-accent: #00bcd4;
+  --color-button-bg: #448aff;
+  --color-button-text: #ffffff;
+  --color-text-dark: #212121;
+  --color-text-muted: #555;
+  --color-border: #e0e0e0;
+
+  /* Sombras */
+  --shadow-small: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 5px 15px rgba(0, 0, 0, 0.2);
+  --shadow-large: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+  /* Transiciones */
+  --transition-base: all 0.3s ease;
+  --transition-fast: all 0.2s ease;
+
+  /* Espaciado */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Border radius */
+  --radius: 8px;
+}
+
+/* ------------------------------
+   RESET Y BASE
+------------------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Alata", sans-serif;
+  line-height: 1.6;
+  color: var(--color-text-dark);
+  background-color: var(--color-light-bg);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-base);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ------------------------------
+   CONTAINER
+------------------------------ */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ------------------------------
+   HEADER / NAVIGATION
+------------------------------ */
+.site-header {
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: white;
+  padding: 0.8rem 0;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: var(--transition-base);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  /* Haciendo el logo redondo */
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 2px;
+}
+
+.brand {
+  font-size: 1.6rem;
+  color: white;
+  margin: 0;
+  white-space: nowrap;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+}
+
+.brand-name {
+  font-weight: 400;
+  color: var(--color-accent);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 1002;
+  width: 30px;
+  height: 24px;
+  position: relative;
+}
+
+.hamburger-box {
+  width: 30px;
+  height: 24px;
+  display: inline-block;
+  position: relative;
+}
+
+.hamburger-inner {
+  display: block;
+  top: 50%;
+  margin-top: -1.5px;
+}
+
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+  width: 30px;
+  height: 3px;
+  background-color: white;
+  border-radius: 4px;
+  position: absolute;
+  transition: transform 0.2s ease-in-out, background-color 0.2s;
+}
+
+.hamburger-inner::before,
+.hamburger-inner::after {
+  content: "";
+  display: block;
+}
+
+.hamburger-inner::before {
+  top: -10px;
+}
+
+.hamburger-inner::after {
+  bottom: -10px;
+}
+
+.menu-toggle.is-active .hamburger-inner {
+  transform: rotate(45deg);
+}
+
+.menu-toggle.is-active .hamburger-inner::before {
+  transform: translate(0, 10px) rotate(-90deg);
+}
+
+.menu-toggle.is-active .hamburger-inner::after {
+  transform: translate(0, -10px) rotate(-90deg);
+}
+
+.nav .menu {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav .menu a {
+  color: white;
+  padding: 0.5rem 0;
+  font-family: "Alata", sans-serif;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav .menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  transition: width 0.3s ease-out;
+}
+
+.nav .menu a:hover::after,
+.nav .menu a:focus::after,
+.nav .menu a.active::after {
+  width: 100%;
+}
+
+/* ------------------------------
+   HERO SECTION
+------------------------------ */
+.hero-alt {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 100px 0 50px;
+  background-color: var(--color-dark-bg);
+  color: var(--color-primary-text);
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+.hero-alt::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("../public/logo-factores-salbutamol.png");
+  background-size: 50%;
+  background-position: 100% center;
+  background-repeat: no-repeat;
+  opacity: 0.15;
+  z-index: 1;
+  mix-blend-mode: screen;
+  filter: saturate(1.2);
+}
+
+.hero-content-wrapper {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  text-align: left;
+  padding-left: 2rem;
+}
+
+.hero-title-large {
+  font-size: 4.5rem;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.asterisk {
+  color: var(--color-accent);
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: var(--color-secondary-text);
+  margin-bottom: 2rem;
+  max-width: 450px;
+}
+
+.project-meta {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  color: var(--color-secondary-text);
+  font-size: 1rem;
+}
+
+.project-meta strong {
+  color: var(--color-primary-text);
+}
+
+/* ------------------------------
+   SUMMARY SECTION
+------------------------------ */
+.summary {
+  border-left: 5px solid var(--color-accent);
+  margin-top: -3rem;
+  position: relative;
+  z-index: 5;
+  background-color: var(--color-light-bg);
+  padding: var(--spacing-xl) 0;
+}
+
+/* ------------------------------
+   CARDS
+------------------------------ */
+.card {
+  background-color: var(--color-light-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-small);
+  padding: 2rem;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  transition: var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* ------------------------------
+   TYPOGRAPHY
+------------------------------ */
+.section-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--color-text-dark);
+}
+
+.section-title-center {
+  font-family: "Montserrat", sans-serif;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--color-text-dark);
+}
+
+.subsection-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-text-dark);
+}
+
+.text-content {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.text-bold {
+  font-weight: 500;
+}
+
+/* ------------------------------
+   HIGHLIGHT BOX
+------------------------------ */
+.highlight-box {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: rgba(0, 188, 212, 0.1);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--color-accent);
+}
+
+.highlight-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-accent);
+}
+
+/* ------------------------------
+   TEAM SECTION
+------------------------------ */
+.team-section {
+  padding: 3rem 0;
+}
+
+.project-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+}
+
+.team-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.team-image-wrapper {
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.team-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-name {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-dark);
+}
+
+.team-role {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+/* ------------------------------
+   FOOTER
+------------------------------ */
+.site-footer {
+  background-color: var(--color-dark-bg);
+  color: var(--color-secondary-text);
+  text-align: center;
+  padding: 2.5rem 0;
+  margin-top: 0;
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  margin: 0.25rem 0;
+}
+
+.site-footer a {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.site-footer a:hover {
+  color: var(--color-primary-text);
+}
+
+/* ------------------------------
+   ANIMACIONES
+------------------------------ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--color-accent);
+  }
+}
+
+.glow {
+  animation: pulseGlow 2s infinite;
+}
+
+/* ------------------------------
+   RESPONSIVE
+------------------------------ */
+@media (max-width: 900px) {
+  .hero-title-large {
+    font-size: 3.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1.15rem;
+  }
+  .hero-alt::before {
+    background-size: 70%;
+    background-position: right center;
+  }
+}
+
+@media (max-width: 800px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav .menu {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(33, 33, 33, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding-top: 80px;
+    justify-content: center;
+    overflow-y: auto;
+  }
+
+  .nav .menu.open {
+    display: flex;
+  }
+
+  .nav .menu li {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav .menu li:last-child {
+    border-bottom: none;
+  }
+
+  .nav .menu a {
+    padding: 1.2rem;
+    font-size: 1.3rem;
+    color: var(--color-primary-text);
+  }
+
+  .nav .menu a::after {
+    background-color: var(--color-accent);
+    height: 3px;
+  }
+
+  .hero-alt {
+    min-height: 80vh;
+    padding: 120px 0 30px;
+    background-position: center bottom;
+  }
+
+  .hero-alt::before {
+    background-size: 90%;
+    background-position: center bottom -20px;
+    opacity: 0.1;
+  }
+
+  .hero-content-wrapper {
+    text-align: center;
+    max-width: 100%;
+    padding: 0 1rem;
+  }
+
+  .hero-title-large {
+    font-size: 2.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+
+  .summary {
+    margin-top: 0;
+  }
+
+  .project-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .hero-title-large {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+}
+
+/* ------------------------------
+   UTILITY CLASSES
+------------------------------ */
+.text-center {
+  text-align: center;
+}
+
+.mt-1 {
+  margin-top: var(--spacing-xs);
+}
+.mt-2 {
+  margin-top: var(--spacing-sm);
+}
+.mt-3 {
+  margin-top: var(--spacing-md);
+}
+.mt-4 {
+  margin-top: var(--spacing-lg);
+}
+
+.mb-1 {
+  margin-bottom: var(--spacing-xs);
+}
+.mb-2 {
+  margin-bottom: var(--spacing-sm);
+}
+.mb-3 {
+  margin-bottom: var(--spacing-md);
+}
+.mb-4 {
+  margin-bottom: var(--spacing-lg);
+}
+
+.p-1 {
+  padding: var(--spacing-xs);
+}
+.p-2 {
+  padding: var(--spacing-sm);
+}
+.p-3 {
+  padding: var(--spacing-md);
+}
+.p-4 {
+  padding: var(--spacing-lg);
+}
